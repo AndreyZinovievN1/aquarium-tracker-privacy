@@ -25,7 +25,7 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="updated"><strong>Aquarium Tracker</strong> — Last updated: December 4, 2026</p>
+<p class="updated"><strong>Aquarium Tracker</strong> — Last updated: December 6, 2026</p>
 
 <p>
     This Privacy Policy describes how <strong>Aquarium Tracker</strong> ("the app", "we", "us")
@@ -42,20 +42,16 @@
 </p>
 <p>
     The app is designed to work <strong>on your device</strong>. We do not operate servers
-    for the app, we do not have user accounts of our own, and we do not collect personal
-    information for our own purposes. The only network features are optional and
-    user-initiated: an in-app purchase handled by Google Play, a backup sync to your
-    own Google Drive that runs only if you choose to sign in with your Google account,
-    and — if you switch on automatic weather — a daily weather lookup described in
-    Section 8.
+    for the app or have user accounts of our own. Network communications include Google
+    Play Billing product and purchase checks, optional backup sync to your own Google
+    Drive when you choose to sign in and sync, and requests to WeatherAPI.com when
+    automatic weather is enabled. Sections 3, 4, and 8 explain what each service receives.
 </p>
 
 <h2>2. Data stored on your device</h2>
 <p>
     The app stores the following information <strong>locally on your device</strong>,
-    using Android's on-device storage (DataStore). Unless you enable the optional Drive
-    sync described in Section 4, this data never leaves your device and is never sent to
-    us or to any third party:
+    using Android's on-device storage (DataStore):
 </p>
 <ul>
     <li>Water intake logs, cup history, and statistics</li>
@@ -63,25 +59,41 @@
     <li>Pet profile information (species, breed, weight, age, etc.)</li>
     <li>App preferences (theme, language, aquarium mode, drink selection)</li>
     <li>Achievement progress</li>
+    <li>A cached location used for automatic weather, if available (see Section 8)</li>
     <li>Premium purchase token and entitlement status (see Section 3)</li>
 </ul>
 <p>
-    You can delete all of this data at any time by clearing the app's data in Android
-    settings or by uninstalling the app.
+    This information is not sent to servers operated by the developer. If you use Drive
+    backup, app data is uploaded to your own Google Drive as described in Section 4;
+    purchase tokens and entitlement status are excluded from the app's optional Drive
+    and exported-file backups; Android system backups may include local app data as
+    described in Section 5. When automatic weather is enabled, location coordinates
+    and standard request information are sent to WeatherAPI.com, but your profile,
+    intake history, and pet information are not included in that request (see Section 8).
+</p>
+<p>
+    You can remove the locally stored copy by clearing the app's data in Android
+    settings or by uninstalling the app. This does not delete existing copies in Drive
+    or Android system backups (see Sections 4 and 5).
 </p>
 
 <h2>3. Purchases and Google Play Billing</h2>
 <p>
     The app offers a one-time in-app purchase ("Premium") through
-    <strong>Google Play Billing</strong>. When you make a purchase:
+    <strong>Google Play Billing</strong>. When connected, the app can query Play for
+    product details and purchases already owned, including to restore an existing
+    entitlement. When you make a purchase:
 </p>
 <ul>
     <li>The payment is processed entirely by <strong>Google Play</strong>. We never see
         or store your payment card details, billing address, or Google account
         information.</li>
-    <li>The app receives only the purchase token and entitlement status needed to
-        unlock Premium features on your device. Premium entitlement is verified through
-        Google Play; it is not transferable through backup files.</li>
+    <li>Google Play returns the purchase result and a purchase token, which the app stores
+        locally to recognize the purchase. The app checks owned purchases with Google
+        Play when the service is available. The app's Drive and exported-file backups
+        exclude purchase tokens and entitlement status. Android system backups may include
+        local app data, as described in Section 5; Google Play remains the way to restore
+        a purchase on another device.</li>
     <li>Purchases and refunds are governed by
         <a href="https://play.google.com/about/play-terms/">Google Play's Terms of
         Service</a> and <a href="https://policies.google.com/privacy">Google's Privacy
@@ -110,9 +122,10 @@
 </ul>
 <p>
     When sync is enabled, the app uploads a single backup document
-    (<code>aquarium-backup.json</code>) containing the same data listed in Section 2, or
-    downloads a newer copy from your Drive if one exists. Sync runs when you open the
-    app or tap "Sync now". The document is stored in <em>your</em> Drive account and is
+    (<code>aquarium-backup.json</code>) containing app data described in Section 2, except
+    for Google Play purchase tokens and entitlement status, or downloads a newer copy
+    from your Drive if one exists. Sync runs when you open the app or tap "Sync now".
+    The document is stored in <em>your</em> Drive account and is
     readable only by this app signed in as you. We operate no server that could read
     it, and the file is invisible in your regular Drive storage.
 </p>
@@ -137,16 +150,19 @@
 
 <h2>5. Other backups</h2>
 <p>
-    If you have Android Auto Backup enabled, the app's local data may be included in the
-    automatic backup of your device to your own Google account. This backup is encrypted
-    and controlled by you and Google; we do not initiate, access, or manage it. You can
-    exclude app data from backups in your device settings.
+    If Android Auto Backup or device-to-device transfer is enabled, Google's backup
+    system may copy the app's local data, including cached Premium entitlement and
+    purchase information, to your Google account or another device. Google controls
+    this backup; we do not initiate, access, or manage it. When Google Play is available,
+    the app checks owned purchases with Play. You can manage or disable Android system
+    backup in your device settings.
 </p>
 <p>
     The app can also create a <strong>backup file</strong> that you save yourself —
     for example into cloud storage or onto another device. The file is written on your
     device and is only transmitted if you choose to save or share it. Restoring from it
-    replaces the app's local data with the file's contents.
+    replaces the app data contained in the file, but leaves the purchase entitlement
+    already on that device unchanged and ignores purchase information in the file.
 </p>
 
 <h2>6. Notifications</h2>
@@ -157,14 +173,15 @@
 
 <h2>7. Third-party services and advertising</h2>
 <p>
-    The app uses the following third-party components, all provided by Google:
+    The app connects to the following third-party services:
 </p>
 <ul>
-    <li><strong>Google Play Billing</strong> — processes in-app purchases (see Section 3).</li>
+    <li><strong>Google Play Billing</strong> — retrieves product and owned-purchase
+        information and processes in-app purchases (see Section 3).</li>
     <li><strong>Google Sign-In and Google Drive API</strong> — optional backup sync to
         your own Drive's hidden app folder (see Section 4).</li>
-    <li><strong>WeatherAPI.com</strong> — optional automatic weather lookup (see
-        Section 8).</li>
+    <li><strong>WeatherAPI.com</strong> — automatic weather lookup when Auto Weather is
+        enabled; it receives the location coordinates in the request (see Section 8).</li>
     <li><strong>Android OS services</strong> — notifications, alarms, and app widgets are
         handled locally by the operating system.</li>
 </ul>
@@ -177,29 +194,31 @@
 <h2>8. Automatic weather (optional)</h2>
 <p>
     The weather picker on the home screen offers an <strong>Auto</strong> mode. When it
-    is on, the app reads the device's last known <strong>coarse location</strong>
-    (city-level, roughly within a kilometre) — the same approximate fix Android itself
-    caches for apps — and asks <a href="https://www.weatherapi.com/">WeatherAPI.com</a>
-    for the current temperature, "feels like" temperature, and humidity, once a day or
-    when you open the app. The last fix the app sees is remembered on the device and
-    reused only when the system has no fresher one; the answer only adjusts your daily
-    water goal, nothing else is requested.
+    is enabled and location permission is available, the app uses the most recent
+    location already cached by Android; it does not request a fresh GPS fix. A system
+    location is used only if it is no more than seven days old. If no such fix is
+    available, the app may use a location it previously saved on the device, but only
+    while that saved fix is less than 30 days old. Location may be approximate,
+    depending on the permission and fix provided by Android.
 </p>
 <p>
-    Location access is requested only when you choose Auto, and the app never requests
-    a fresh GPS fix — it uses a fix the system has already computed. If you decline the
-    permission or the lookup fails, the app silently keeps your manual weather pick.
-    Coordinates and the API request go directly from your device to WeatherAPI.com
-over HTTPS; we receive nothing. You can switch back to a manual weather answer at any
-time in the same picker.
+    The app sends the coordinates to <a href="https://www.weatherapi.com/">WeatherAPI.com</a>
+    over HTTPS to retrieve current temperature, "feels like" temperature, and humidity.
+    The provider also receives standard connection information such as your IP address
+    and handles the request under its own privacy practices. These requests do not
+    include your profile, intake history, or pet information. Weather lookups happen
+    when you enable Auto Weather and when the reading is due to refresh, such as on an
+    app opening or a scheduled check-in. If you deny location permission or a lookup
+    fails, the app keeps your manual weather choice. You can switch back to manual
+    weather at any time in the same picker.
 </p>
 
 <h2>9. Children's privacy</h2>
 <p>
     The app is not directed at children under 13 and does not knowingly collect any
-    personal information from anyone, including children. All app data stays on the
-    device unless the optional Drive sync described in Section 4 is enabled by an
-    adult account holder.
+    personal information from anyone, including children. App data is stored on the
+    device by default. Optional Drive backup and automatic weather may send the
+    information described in Sections 4 and 8 to their respective providers.
 </p>
 
 <h2>10. Data retention and deletion</h2>
@@ -221,11 +240,12 @@ time in the same picker.
 
 <h2>11. Security</h2>
 <p>
-    All app data is stored using Android's standard on-device storage mechanisms.
-    Network traffic is limited to the optional Google Drive backup sync described in
-    Section 4, which goes directly from your device to Google's servers over HTTPS
-    under your own account. We operate no servers and therefore hold no copies of
-    your data.
+    App data is stored using Android's standard on-device storage mechanisms. Network
+    communications include Google Play Billing checks and purchases, optional Google
+    Drive backup sync, and WeatherAPI.com requests for automatic weather. Drive and
+    weather requests go directly from your device to those providers over HTTPS; Google
+    Play Billing is handled by Google's service. We operate no servers and do not hold
+    copies of your data on developer-operated servers.
 </p>
 
 <h2>12. Changes to this policy</h2>
